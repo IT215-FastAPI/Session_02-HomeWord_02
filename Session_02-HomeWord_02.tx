@@ -1,0 +1,34 @@
+PHÂN TÍCH LỖI - SAI SÓT KHI CẤU HÌNH ROUTING CHO API ENDPOINT
+
+1. Endpoint hiện tại trong source code là gì?
+
+Endpoint hiện tại được khai báo là:
+    @app.get("/student")
+
+Hàm xử lý là get_student(), trả về students[0].
+
+2. Vì sao khi gọi GET /students lại bị lỗi 404 Not Found?
+
+FastAPI chỉ nhận request nếu đường dẫn khớp chính xác với route đã khai báo.
+Source code khai báo "/student" (không có "s"), trong khi frontend gọi "/students".
+FastAPI không tìm thấy route nào khớp với "/students" nên trả về 404 Not Found.
+
+3. Vì sao tên endpoint /student chưa phù hợp với yêu cầu lấy danh sách sinh viên?
+
+Theo chuẩn REST, danh từ số ít (/student) biểu thị một tài nguyên đơn lẻ,
+thường dùng cho các thao tác trên một phần tử cụ thể, ví dụ GET /student/{id}.
+Danh từ số nhiều (/students) biểu thị một collection (tập hợp),
+phù hợp khi API trả về toàn bộ danh sách.
+Yêu cầu khách hàng là lấy danh sách nên endpoint phải là /students.
+
+4. Vì sao dòng return students[0] chưa đúng với yêu cầu nghiệp vụ?
+
+students[0] chỉ lấy phần tử đầu tiên trong list, tức là {"id": 1, "name": "An"}.
+Yêu cầu nghiệp vụ là trả về toàn bộ danh sách sinh viên.
+Phải return students (toàn bộ list) thay vì students[0] (một phần tử).
+
+5. API đúng theo yêu cầu khách hàng nên có đường dẫn là gì?
+
+    GET /students
+
+Trả về toàn bộ danh sách sinh viên dưới dạng JSON array.
